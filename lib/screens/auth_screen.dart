@@ -599,6 +599,13 @@ class _AuthScreenState extends State<AuthScreen>
                           backgroundColor: Colors.black,
                           foregroundColor: Colors.white,
                           elevation: 0,
+                          textStyle: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
                         ),
                         child: const Text('Masuk'),
                       ),
@@ -618,7 +625,7 @@ class _AuthScreenState extends State<AuthScreen>
                             vertical: 10,
                           ),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(10),
                           ),
                           textStyle: const TextStyle(
                             fontSize: 14,
