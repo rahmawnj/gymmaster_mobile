@@ -621,59 +621,18 @@ class _AuthScreenState extends State<AuthScreen>
                     const SizedBox(height: 14),
                     SizedBox(
                       width: double.infinity,
-                      child: Stack(
-                        children: [
-                          SizedBox(
-                            width: double.infinity,
-                            child: FilledButton(
-                              onPressed: null,
-                              style: FilledButton.styleFrom(
-                                backgroundColor: const Color(0xFFE5E7EB),
-                                disabledBackgroundColor: const Color(0xFFE5E7EB),
-                                foregroundColor: const Color(0xFF9CA3AF),
-                                disabledForegroundColor: const Color(0xFF9CA3AF),
-                                elevation: 0,
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 16,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                              ),
-                              child: const Text('Daftar'),
-                            ),
+                      child: FilledButton(
+                        onPressed: () => _switchMode(false),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppTheme.primary,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
                           ),
-                          Positioned(
-                            right: 8,
-                            top: 0,
-                            child: Transform.rotate(
-                              angle: 0.08,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 7,
-                                  vertical: 2,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFF4C542),
-                                  borderRadius: const BorderRadius.only(
-                                    bottomLeft: Radius.circular(4),
-                                    bottomRight: Radius.circular(4),
-                                  ),
-                                ),
-                                child: Text(
-                                  'SOON',
-                                  style: theme.textTheme.labelSmall?.copyWith(
-                                    color: const Color(0xFF5C4700),
-                                    fontSize: 8,
-                                    fontWeight: FontWeight.w900,
-                                    letterSpacing: 0.5,
-                                    height: 1.0,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
+                        child: const Text('Daftar'),
                       ),
                     ),
                   ],
