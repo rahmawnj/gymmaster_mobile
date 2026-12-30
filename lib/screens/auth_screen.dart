@@ -821,7 +821,7 @@ class _AuthScreenState extends State<AuthScreen>
                                 ),
                               ),
                               TextButton(
-                                onPressed: _isSubmitting || _isLoginMode
+                                onPressed: _isSubmitting
                                     ? null
                                     : () => _switchMode(!_isLoginMode),
                                 style: TextButton.styleFrom(
