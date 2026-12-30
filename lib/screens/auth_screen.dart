@@ -830,19 +830,33 @@ class _AuthScreenState extends State<AuthScreen>
                                 onPressed: _isSubmitting
                                     ? null
                                     : () => _switchMode(!_isLoginMode),
-                                style: TextButton.styleFrom(
-                                  padding: EdgeInsets.zero,
-                                  minimumSize: Size.zero,
-                                  tapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                  foregroundColor: AppTheme.primary,
+                                style: ButtonStyle(
+                                  padding: const WidgetStatePropertyAll(
+                                    EdgeInsets.zero,
+                                  ),
+                                  minimumSize: const WidgetStatePropertyAll(
+                                    Size.zero,
+                                  ),
+                                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  foregroundColor:
+                                      const WidgetStatePropertyAll(
+                                        AppTheme.primary,
+                                      ),
+                                  overlayColor: const WidgetStatePropertyAll(
+                                    Colors.transparent,
+                                  ),
+                                  textStyle: const WidgetStatePropertyAll(
+                                    TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                  mouseCursor: WidgetStatePropertyAll(
+                                    SystemMouseCursors.click,
+                                  ),
                                 ),
                                 child: Text(
                                   _isLoginMode ? 'Daftar' : 'Masuk',
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w800,
-                                  ),
                                 ),
                               ),
                             ],
