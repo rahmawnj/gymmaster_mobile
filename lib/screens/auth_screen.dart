@@ -752,11 +752,16 @@ class _AuthScreenState extends State<AuthScreen>
                               FilteringTextInputFormatter.digitsOnly,
                               LengthLimitingTextInputFormatter(13),
                             ],
-                            prefix: Padding(
-                              padding: const EdgeInsets.only(right: 12),
+                            prefixIcon: Padding(
+                              padding: const EdgeInsets.only(left: 14, right: 10),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
+                                  const Icon(
+                                    Icons.phone_outlined,
+                                    color: AppTheme.muted,
+                                  ),
+                                  const SizedBox(width: 10),
                                   const Text(
                                     '+62',
                                     style: TextStyle(
@@ -883,7 +888,7 @@ class _AuthScreenState extends State<AuthScreen>
     TextInputType? keyboardType,
     bool obscureText = false,
     Widget? trailing,
-    Widget? prefix,
+    Widget? prefixIcon,
     List<TextInputFormatter>? inputFormatters,
     int maxLines = 1,
   }) {
@@ -898,8 +903,10 @@ class _AuthScreenState extends State<AuthScreen>
       decoration: InputDecoration(
         hintText: label,
         hintStyle: TextStyle(color: AppTheme.ink.withValues(alpha: 0.55)),
-        prefixIcon: Icon(icon, color: AppTheme.muted),
-        prefix: prefix,
+        prefixIcon: prefixIcon ?? Icon(icon, color: AppTheme.muted),
+        prefixIconConstraints: prefixIcon != null
+            ? const BoxConstraints(minWidth: 112, minHeight: 56)
+            : null,
         suffixIcon: trailing,
         filled: true,
         fillColor: const Color(0xFFF0F1F4),
