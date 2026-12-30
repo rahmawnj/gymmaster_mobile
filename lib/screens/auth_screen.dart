@@ -620,16 +620,24 @@ class _AuthScreenState extends State<AuthScreen>
                     ),
                     const SizedBox(height: 14),
                     SizedBox(
-                      width: double.infinity,
+                      width: 160,
+                      height: 44,
                       child: FilledButton(
                         onPressed: () => _switchMode(false),
                         style: FilledButton.styleFrom(
                           backgroundColor: AppTheme.primary,
                           foregroundColor: Colors.white,
                           elevation: 0,
-                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 10,
+                          ),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          textStyle: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         child: const Text('Daftar'),
