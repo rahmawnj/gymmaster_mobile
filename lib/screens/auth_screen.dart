@@ -823,6 +823,7 @@ class _AuthScreenState extends State<AuthScreen>
                                     : 'Sudah punya akun?',
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: Colors.black,
+                                  fontSize: 13,
                                 ),
                               ),
                               TextButton(
@@ -839,6 +840,7 @@ class _AuthScreenState extends State<AuthScreen>
                                 child: Text(
                                   _isLoginMode ? 'Daftar' : 'Masuk',
                                   style: const TextStyle(
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w800,
                                   ),
                                 ),
