@@ -37,12 +37,14 @@ class _AuthScreenState extends State<AuthScreen>
   late final TextEditingController _nameController;
   late final TextEditingController _emailController;
   late final TextEditingController _passwordController;
+  late final TextEditingController _confirmPasswordController;
   late final TextEditingController _phoneController;
 
   late bool _isLoginMode;
 
   bool _isSubmitting = false;
   bool _obscurePassword = true;
+  bool _obscureConfirmPassword = true;
   bool _sheetVisible = false;
   bool _sheetExpanded = true;
   DateTime? _lastBackPressedAt;
@@ -57,6 +59,7 @@ class _AuthScreenState extends State<AuthScreen>
     _nameController = TextEditingController();
     _emailController = TextEditingController();
     _passwordController = TextEditingController();
+    _confirmPasswordController = TextEditingController();
     _phoneController = TextEditingController();
     _sheetSwitchController = AnimationController(
       vsync: this,
@@ -93,6 +96,7 @@ class _AuthScreenState extends State<AuthScreen>
     _nameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
+    _confirmPasswordController.dispose();
     _phoneController.dispose();
     _sheetSwitchController.dispose();
     super.dispose();
@@ -708,6 +712,36 @@ class _AuthScreenState extends State<AuthScreen>
                           },
                         ),
                         if (!_isLoginMode) ...[
+                          const SizedBox(height: 14),
+                          _buildField(
+                            controller: _confirmPasswordController,
+                            label: 'Konfirmasi password',
+                            icon: Icons.lock_outline_rounded,
+                            obscureText: _obscureConfirmPassword,
+                            trailing: IconButton(
+                              onPressed: () {
+                                setState(() {
+                                  _obscureConfirmPassword =
+                                      !_obscureConfirmPassword;
+                                });
+                              },
+                              icon: Icon(
+                                _obscureConfirmPassword
+                                    ? Icons.visibility_outlined
+                                    : Icons.visibility_off_outlined,
+                                color: AppTheme.muted,
+                              ),
+                            ),
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'Konfirmasi password diperlukan';
+                              }
+                              if (value != _passwordController.text) {
+                                return 'Konfirmasi password tidak cocok';
+                              }
+                              return null;
+                            },
+                          ),
                           const SizedBox(height: 14),
                           _buildField(
                             controller: _phoneController,
