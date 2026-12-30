@@ -130,7 +130,7 @@ class _AuthScreenState extends State<AuthScreen>
               name: _nameController.text.trim(),
               email: _emailController.text.trim(),
               password: _passwordController.text,
-              phone: _phoneController.text.trim(),
+              phone: '+62${_phoneController.text.trim()}',
             );
 
       var activeSession = session;
@@ -745,12 +745,46 @@ class _AuthScreenState extends State<AuthScreen>
                           const SizedBox(height: 14),
                           _buildField(
                             controller: _phoneController,
-                            label: 'Nomor telepon',
+                            label: '81234567890',
                             icon: Icons.phone_outlined,
                             keyboardType: TextInputType.phone,
-                            validator: _requiredValidator(
-                              'Nomor telepon diperlukan',
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                              LengthLimitingTextInputFormatter(13),
+                            ],
+                            prefix: Padding(
+                              padding: const EdgeInsets.only(right: 12),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Text(
+                                    '+62',
+                                    style: TextStyle(
+                                      color: AppTheme.ink,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Container(
+                                    width: 1,
+                                    height: 24,
+                                    color: AppTheme.muted.withValues(alpha: 0.35),
+                                  ),
+                                ],
+                              ),
                             ),
+                            validator: (value) {
+                              final phone = value?.trim() ?? '';
+                              if (phone.isEmpty) {
+                                return 'Nomor telepon diperlukan';
+                              }
+                              if (!phone.startsWith('8') ||
+                                  phone.length < 9 ||
+                                  phone.length > 13) {
+                                return 'Masukkan nomor setelah +62, dimulai dari 8';
+                              }
+                              return null;
+                            },
                           ),
                         ],
                         const SizedBox(height: 22),
@@ -849,12 +883,15 @@ class _AuthScreenState extends State<AuthScreen>
     TextInputType? keyboardType,
     bool obscureText = false,
     Widget? trailing,
+    Widget? prefix,
+    List<TextInputFormatter>? inputFormatters,
     int maxLines = 1,
   }) {
     return TextFormField(
       controller: controller,
       validator: validator,
       keyboardType: keyboardType,
+      inputFormatters: inputFormatters,
       obscureText: obscureText,
       maxLines: obscureText ? 1 : maxLines,
       style: const TextStyle(color: AppTheme.ink),
@@ -862,6 +899,7 @@ class _AuthScreenState extends State<AuthScreen>
         hintText: label,
         hintStyle: TextStyle(color: AppTheme.ink.withValues(alpha: 0.55)),
         prefixIcon: Icon(icon, color: AppTheme.muted),
+        prefix: prefix,
         suffixIcon: trailing,
         filled: true,
         fillColor: const Color(0xFFF0F1F4),
