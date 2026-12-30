@@ -595,12 +595,17 @@ class _AuthScreenState extends State<AuthScreen>
                       width: double.infinity,
                       child: ElevatedButton(
                         onPressed: () => _switchMode(true),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.black,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                        ),
                         child: const Text('Masuk'),
                       ),
                     ),
                     const SizedBox(height: 14),
                     SizedBox(
-                      width: 160,
+                      width: double.infinity,
                       height: 44,
                       child: FilledButton(
                         onPressed: () => _switchMode(false),
