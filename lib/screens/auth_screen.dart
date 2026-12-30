@@ -38,12 +38,6 @@ class _AuthScreenState extends State<AuthScreen>
   late final TextEditingController _emailController;
   late final TextEditingController _passwordController;
   late final TextEditingController _phoneController;
-  late final TextEditingController _provinceIdController;
-  late final TextEditingController _cityIdController;
-  late final TextEditingController _districtIdController;
-  late final TextEditingController _subDistrictIdController;
-  late final TextEditingController _postCodeController;
-  late final TextEditingController _addressController;
 
   late bool _isLoginMode;
 
@@ -64,12 +58,6 @@ class _AuthScreenState extends State<AuthScreen>
     _emailController = TextEditingController();
     _passwordController = TextEditingController();
     _phoneController = TextEditingController();
-    _provinceIdController = TextEditingController();
-    _cityIdController = TextEditingController();
-    _districtIdController = TextEditingController();
-    _subDistrictIdController = TextEditingController();
-    _postCodeController = TextEditingController();
-    _addressController = TextEditingController();
     _sheetSwitchController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 420),
@@ -106,12 +94,6 @@ class _AuthScreenState extends State<AuthScreen>
     _emailController.dispose();
     _passwordController.dispose();
     _phoneController.dispose();
-    _provinceIdController.dispose();
-    _cityIdController.dispose();
-    _districtIdController.dispose();
-    _subDistrictIdController.dispose();
-    _postCodeController.dispose();
-    _addressController.dispose();
     _sheetSwitchController.dispose();
     super.dispose();
   }
@@ -145,12 +127,6 @@ class _AuthScreenState extends State<AuthScreen>
               email: _emailController.text.trim(),
               password: _passwordController.text,
               phone: _phoneController.text.trim(),
-              provinceId: int.parse(_provinceIdController.text.trim()),
-              cityId: int.parse(_cityIdController.text.trim()),
-              districtId: int.parse(_districtIdController.text.trim()),
-              subDistrictId: int.parse(_subDistrictIdController.text.trim()),
-              postCode: _postCodeController.text.trim(),
-              address: _addressController.text.trim(),
             );
 
       var activeSession = session;
@@ -741,58 +717,6 @@ class _AuthScreenState extends State<AuthScreen>
                             validator: _requiredValidator(
                               'Nomor telepon diperlukan',
                             ),
-                          ),
-                          const SizedBox(height: 14),
-                          _buildField(
-                            controller: _provinceIdController,
-                            label: 'Province ID',
-                            icon: Icons.map_outlined,
-                            keyboardType: TextInputType.number,
-                            validator: _numberValidator('Province ID wajib'),
-                          ),
-                          const SizedBox(height: 14),
-                          _buildField(
-                            controller: _cityIdController,
-                            label: 'City ID',
-                            icon: Icons.location_city_outlined,
-                            keyboardType: TextInputType.number,
-                            validator: _numberValidator('City ID wajib'),
-                          ),
-                          const SizedBox(height: 14),
-                          _buildField(
-                            controller: _districtIdController,
-                            label: 'District ID',
-                            icon: Icons.pin_drop_outlined,
-                            keyboardType: TextInputType.number,
-                            validator: _numberValidator('District ID wajib'),
-                          ),
-                          const SizedBox(height: 14),
-                          _buildField(
-                            controller: _subDistrictIdController,
-                            label: 'Sub District ID',
-                            icon: Icons.place_outlined,
-                            keyboardType: TextInputType.number,
-                            validator: _numberValidator(
-                              'Sub District ID wajib',
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-                          _buildField(
-                            controller: _postCodeController,
-                            label: 'Post Code',
-                            icon: Icons.markunread_mailbox_outlined,
-                            keyboardType: TextInputType.number,
-                            validator: _requiredValidator(
-                              'Post code diperlukan',
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-                          _buildField(
-                            controller: _addressController,
-                            label: 'Alamat',
-                            icon: Icons.home_outlined,
-                            maxLines: 3,
-                            validator: _requiredValidator('Alamat diperlukan'),
                           ),
                         ],
                         const SizedBox(height: 22),
