@@ -109,12 +109,6 @@ class AuthService {
     required String email,
     required String password,
     required String phone,
-    required int provinceId,
-    required int cityId,
-    required int districtId,
-    required int subDistrictId,
-    required String postCode,
-    required String address,
   }) async {
     final response = await http
         .post(
@@ -128,12 +122,6 @@ class AuthService {
             'email': email,
             'password': password,
             'phone': phone,
-            'province_id': provinceId,
-            'city_id': cityId,
-            'district_id': districtId,
-            'sub_district_id': subDistrictId,
-            'post_code': postCode,
-            'address': address,
           }),
         )
         .timeout(const Duration(seconds: 20));
