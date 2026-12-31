@@ -8,7 +8,7 @@ class AppTheme {
   static const Color ink = Color(0xFF111111);
   static const Color inkSoft = Color(0xFF232323);
   static const Color muted = Color(0xFF757575);
-  static const Color surface = Color(0xFFF6F6F6);
+  static const Color surface = Colors.white;
   static const Color success = Color(0xFF23B26D);
 
   static const LinearGradient heroGradient = LinearGradient(
@@ -34,7 +34,17 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: surface,
+      scaffoldBackgroundColor: Colors.white,
+      cardTheme: CardTheme(
+        color: Colors.white,
+        elevation: 1,
+        shadowColor: const Color(0x14000000),
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: Color(0xFFE5E7EB)),
+        ),
+      ),
       iconTheme: const IconThemeData(color: ink),
       primaryIconTheme: const IconThemeData(color: ink),
       textTheme: GoogleFonts.interTextTheme(ThemeData.light().textTheme).apply(
@@ -74,7 +84,7 @@ class AppTheme {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide(color: Colors.grey.shade200),
+          borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
