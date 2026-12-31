@@ -893,7 +893,7 @@ class _AuthScreenState extends State<AuthScreen>
                               child: const Text('Lupa password?'),
                             ),
                           ),
-                        const SizedBox(height: 14),
+                        SizedBox(height: _isLoginMode ? 14 : 24),
                         SizedBox(
                           width: double.infinity,
                           height: 44,
