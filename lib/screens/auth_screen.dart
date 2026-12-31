@@ -553,11 +553,15 @@ class _AuthScreenState extends State<AuthScreen>
               color: Colors.transparent,
               alignment: Alignment.center,
               padding: const EdgeInsets.symmetric(vertical: 18),
-              child: Container(
-                width: 48,
-                height: 5,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
+                width: _sheetExpanded ? 56 : 48,
+                height: _sheetExpanded ? 6 : 5,
                 decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.08),
+                  color: Colors.black.withValues(
+                    alpha: _sheetExpanded ? 0.14 : 0.08,
+                  ),
                   borderRadius: BorderRadius.circular(999),
                 ),
               ),
@@ -574,11 +578,31 @@ class _AuthScreenState extends State<AuthScreen>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      'Masuk ke Gymmaster',
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        color: AppTheme.ink,
-                        fontWeight: FontWeight.w800,
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 420),
+                      reverseDuration: const Duration(milliseconds: 260),
+                      switchInCurve: Curves.easeOutCubic,
+                      switchOutCurve: Curves.easeInCubic,
+                      transitionBuilder: (child, animation) {
+                        final offset = Tween<Offset>(
+                          begin: const Offset(0, 0.16),
+                          end: Offset.zero,
+                        ).animate(animation);
+                        return FadeTransition(
+                          opacity: animation,
+                          child: SlideTransition(
+                            position: offset,
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: Text(
+                        'Masuk ke Gymmaster',
+                        key: const ValueKey('collapsed-auth-title'),
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          color: AppTheme.ink,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -640,11 +664,30 @@ class _AuthScreenState extends State<AuthScreen>
               ),
             ),
           ] else ...[
-            Text(
-              _isLoginMode ? 'Masuk' : 'Daftar',
-              style: theme.textTheme.titleLarge?.copyWith(
-                color: AppTheme.ink,
-                fontWeight: FontWeight.w800,
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 360),
+              switchInCurve: Curves.easeOutCubic,
+              switchOutCurve: Curves.easeInCubic,
+              transitionBuilder: (child, animation) {
+                final offset = Tween<Offset>(
+                  begin: const Offset(0, 0.12),
+                  end: Offset.zero,
+                ).animate(animation);
+                return FadeTransition(
+                  opacity: animation,
+                  child: SlideTransition(
+                    position: offset,
+                    child: child,
+                  ),
+                );
+              },
+              child: Text(
+                _isLoginMode ? 'Masuk' : 'Daftar',
+                key: ValueKey(_isLoginMode),
+                style: theme.textTheme.titleLarge?.copyWith(
+                  color: AppTheme.ink,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ),
             const SizedBox(height: 16),
