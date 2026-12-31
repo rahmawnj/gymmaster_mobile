@@ -893,6 +893,24 @@ class _AuthScreenState extends State<AuthScreen>
                           width: double.infinity,
                           child: ElevatedButton(
                             onPressed: _isSubmitting ? null : _handleSubmit,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor:
+                                  _isLoginMode ? Colors.black : AppTheme.primary,
+                              foregroundColor: Colors.white,
+                              disabledBackgroundColor:
+                                  (_isLoginMode ? Colors.black : AppTheme.primary)
+                                      .withValues(alpha: 0.65),
+                              disabledForegroundColor: Colors.white,
+                              elevation: 0,
+                              minimumSize: const Size.fromHeight(44),
+                              textStyle: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
                             child: _isSubmitting
                                 ? const SizedBox(
                                     height: 20,
@@ -1027,23 +1045,23 @@ class _AuthScreenState extends State<AuthScreen>
           vertical: 18,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: AppTheme.primary, width: 1.4),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: AppTheme.primary, width: 1.1),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: AppTheme.primary, width: 1.4),
         ),
       ),
