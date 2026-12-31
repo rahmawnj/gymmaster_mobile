@@ -57,16 +57,6 @@ class RecentVisitCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: iconSurface,
-            ),
-            child: Icon(Icons.location_on_outlined, size: 20, color: iconColor),
-          ),
-          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
