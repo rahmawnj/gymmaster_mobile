@@ -316,71 +316,82 @@ class _TopNotificationCardState extends State<_TopNotificationCard>
           secondaryBackground: const SizedBox.shrink(),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
+              color: colors.background,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: colors.accent.withValues(alpha: 0.16),
+              ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.16),
-                  blurRadius: 18,
-                  offset: const Offset(0, 8),
+                  color: Colors.black.withValues(alpha: 0.045),
+                  blurRadius: 12,
+                  offset: const Offset(0, 3),
                 ),
               ],
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(18),
-              child: ColoredBox(
-                color: colors.background,
-                child: Stack(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Icon(colors.icon, color: colors.foreground, size: 20),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              widget.item.message,
-                              style: TextStyle(
-                                color: colors.foreground,
-                                fontWeight: FontWeight.w700,
-                                height: 1.3,
-                              ),
+              borderRadius: BorderRadius.circular(12),
+              child: Stack(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 13, 14, 15),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 34,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            color: colors.accent.withValues(alpha: 0.10),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          alignment: Alignment.center,
+                          child: Icon(
+                            colors.icon,
+                            color: colors.accent,
+                            size: 19,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            widget.item.message,
+                            style: TextStyle(
+                              color: colors.foreground,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              height: 1.35,
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      child: SizedBox(
-                        height: 4,
-                        child: ColoredBox(
-                          color: Colors.black.withValues(alpha: 0.12),
-                          child: AnimatedBuilder(
-                            animation: _progressController,
-                            builder: (context, _) {
-                              return Align(
-                                alignment: Alignment.centerLeft,
-                                child: FractionallySizedBox(
-                                  widthFactor:
-                                      1 - _progressController.value.clamp(0, 1),
-                                  child: ColoredBox(
-                                    color: colors.foreground.withValues(
-                                      alpha: 0.68,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
+                  ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: SizedBox(
+                      height: 2,
+                      child: ColoredBox(
+                        color: colors.accent.withValues(alpha: 0.10),
+                        child: AnimatedBuilder(
+                          animation: _progressController,
+                          builder: (context, _) {
+                            return Align(
+                              alignment: Alignment.centerLeft,
+                              child: FractionallySizedBox(
+                                widthFactor:
+                                    1 - _progressController.value.clamp(0, 1),
+                                child: ColoredBox(color: colors.accent),
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -393,20 +404,23 @@ class _TopNotificationCardState extends State<_TopNotificationCard>
     switch (type) {
       case TopNotificationType.success:
         return const _TopNotificationColors(
-          background: Color(0xFF14A76C),
-          foreground: Colors.white,
-          icon: Icons.check_circle_outline_rounded,
+          background: Color(0xFFFFFFFF),
+          foreground: Color(0xFF202124),
+          accent: Color(0xFF159B68),
+          icon: Icons.check_rounded,
         );
       case TopNotificationType.error:
         return const _TopNotificationColors(
-          background: Color(0xFFFF4D55),
-          foreground: Colors.white,
-          icon: Icons.error_outline_rounded,
+          background: Color(0xFFFFFFFF),
+          foreground: Color(0xFF202124),
+          accent: Color(0xFFE5484D),
+          icon: Icons.close_rounded,
         );
       case TopNotificationType.info:
         return const _TopNotificationColors(
-          background: Color(0xFF111111),
-          foreground: Colors.white,
+          background: Color(0xFFFFFFFF),
+          foreground: Color(0xFF202124),
+          accent: Color(0xFF3984D6),
           icon: Icons.info_outline_rounded,
         );
     }
@@ -416,11 +430,13 @@ class _TopNotificationCardState extends State<_TopNotificationCard>
 class _TopNotificationColors {
   final Color background;
   final Color foreground;
+  final Color accent;
   final IconData icon;
 
   const _TopNotificationColors({
     required this.background,
     required this.foreground,
+    required this.accent,
     required this.icon,
   });
 }
