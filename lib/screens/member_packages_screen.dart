@@ -1352,16 +1352,21 @@ class _MemberPackagesScreenState extends State<MemberPackagesScreen> {
           Row(
             children: [
               Expanded(
-                child: _TrainingSessionTile(
+                child: _MembershipDateItem(
                   label: 'SISA SESI',
                   value: package.remainingSessions.toString(),
                   textColor: textColor,
                   mutedText: mutedText,
                 ),
               ),
-              const SizedBox(width: 12),
+              Container(
+                width: 1,
+                height: 30,
+                color: textColor.withValues(alpha: 0.16),
+              ),
+              const SizedBox(width: 16),
               Expanded(
-                child: _TrainingSessionTile(
+                child: _MembershipDateItem(
                   label: 'TOTAL SESI',
                   value: package.totalSession.toString(),
                   textColor: textColor,
