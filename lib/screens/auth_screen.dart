@@ -617,12 +617,17 @@ class _AuthScreenState extends State<AuthScreen>
                     const SizedBox(height: 18),
                     SizedBox(
                       width: double.infinity,
+                      height: 44,
                       child: ElevatedButton(
                         onPressed: () => _switchMode(true),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.black,
                           foregroundColor: Colors.white,
                           elevation: 0,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 10,
+                          ),
                           textStyle: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -891,6 +896,7 @@ class _AuthScreenState extends State<AuthScreen>
                         const SizedBox(height: 14),
                         SizedBox(
                           width: double.infinity,
+                          height: 44,
                           child: ElevatedButton(
                             onPressed: _isSubmitting ? null : _handleSubmit,
                             style: ElevatedButton.styleFrom(
@@ -902,7 +908,10 @@ class _AuthScreenState extends State<AuthScreen>
                                       .withValues(alpha: 0.65),
                               disabledForegroundColor: Colors.white,
                               elevation: 0,
-                              minimumSize: const Size.fromHeight(44),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                                vertical: 10,
+                              ),
                               textStyle: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
