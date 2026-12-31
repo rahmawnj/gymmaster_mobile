@@ -969,13 +969,6 @@ class _MemberHomeDashboardScreenState extends State<MemberHomeDashboardScreen>
     final statusBadge = _visitStatusBadge(visit.status);
     final normalizedStatus = visit.status.trim().toUpperCase();
     final isCheckin = normalizedStatus == 'OPEN';
-    final lineColor = isDark
-        ? Colors.white.withValues(alpha: 0.10)
-        : const Color(0xFFECE4E7);
-    final checkpointColor = isCheckin ? AppTheme.primary : AppTheme.success;
-    final checkpointGlow = isDark
-        ? checkpointColor.withValues(alpha: 0.22)
-        : checkpointColor.withValues(alpha: 0.12);
     final visitCardBorder = isDark
         ? Colors.white.withValues(alpha: 0.04)
         : const Color(0xFFF0E7EA);
@@ -1002,51 +995,6 @@ class _MemberHomeDashboardScreenState extends State<MemberHomeDashboardScreen>
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(
-              width: 22,
-              child: Stack(
-                children: [
-                  Positioned(
-                    left: 7,
-                    top: isFirst ? 48 : 0,
-                    bottom: isLast ? 48 : 0,
-                    child: Container(
-                      width: 2,
-                      decoration: BoxDecoration(
-                        color: lineColor,
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    left: 0,
-                    top: 40,
-                    child: Container(
-                      width: 16,
-                      height: 16,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: checkpointColor,
-                        border: Border.all(
-                          color: isDark
-                              ? theme.scaffoldBackgroundColor
-                              : Colors.white,
-                          width: 3,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: checkpointGlow,
-                            blurRadius: 16,
-                            offset: const Offset(0, 5),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 4),
             Expanded(
               child: Container(
                 padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
