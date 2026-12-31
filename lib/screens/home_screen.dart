@@ -301,7 +301,7 @@ class _HomeScreenState extends State<HomeScreen>
                           width: double.infinity,
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF9F4F1),
+                            color: Colors.white,
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Column(
@@ -1727,7 +1727,8 @@ class _InfoTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8F3F3),
+        color: Colors.white,
+        border: Border.all(color: const Color(0xFFE5E7EB)),
         borderRadius: BorderRadius.circular(18),
       ),
       child: Row(
