@@ -1029,12 +1029,24 @@ class _MemberHomeDashboardScreenState extends State<MemberHomeDashboardScreen>
                       ),
                     ),
                     const SizedBox(height: 2),
-                    Text(
-                      _formatDateTimeLabel(visit.scannedAt),
-                      style: TextStyle(
-                        color: onSurfaceVariant.withValues(alpha: 0.95),
-                        fontSize: 12,
-                      ),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.calendar_today_outlined,
+                          size: 12,
+                          color: onSurfaceVariant.withValues(alpha: 0.85),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            _formatDateTimeLabel(visit.scannedAt),
+                            style: TextStyle(
+                              color: onSurfaceVariant.withValues(alpha: 0.95),
+                              fontSize: 12,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const Spacer(),
                     Row(
