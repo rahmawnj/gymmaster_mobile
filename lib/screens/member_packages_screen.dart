@@ -571,23 +571,54 @@ class _MemberPackagesScreenState extends State<MemberPackagesScreen> {
                   ),
                   const SizedBox(height: 10),
                   Expanded(
-                    child: _tabIndex == 0
-                        ? _buildActiveMembershipsView(
-                            isDark: isDark,
-                            surfaceColor: surfaceColor,
-                            surfaceSoft: surfaceSoft,
-                            inkColor: inkColor,
-                            muted: muted,
-                            borderColor: borderColor,
-                          )
-                        : _buildBuyPackageView(
-                            isDark: isDark,
-                            surfaceColor: surfaceColor,
-                            surfaceSoft: surfaceSoft,
-                            inkColor: inkColor,
-                            muted: muted,
-                            borderColor: borderColor,
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 280),
+                      reverseDuration: const Duration(milliseconds: 220),
+                      switchInCurve: Curves.easeOutCubic,
+                      switchOutCurve: Curves.easeInCubic,
+                      layoutBuilder: (currentChild, previousChildren) {
+                        return Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            ...previousChildren,
+                            if (currentChild != null) currentChild,
+                          ],
+                        );
+                      },
+                      transitionBuilder: (child, animation) {
+                        final slideAnimation = Tween<Offset>(
+                          begin: const Offset(0.035, 0),
+                          end: Offset.zero,
+                        ).animate(animation);
+                        return FadeTransition(
+                          opacity: animation,
+                          child: SlideTransition(
+                            position: slideAnimation,
+                            child: child,
                           ),
+                        );
+                      },
+                      child: KeyedSubtree(
+                        key: ValueKey(_tabIndex),
+                        child: _tabIndex == 0
+                            ? _buildActiveMembershipsView(
+                                isDark: isDark,
+                                surfaceColor: surfaceColor,
+                                surfaceSoft: surfaceSoft,
+                                inkColor: inkColor,
+                                muted: muted,
+                                borderColor: borderColor,
+                              )
+                            : _buildBuyPackageView(
+                                isDark: isDark,
+                                surfaceColor: surfaceColor,
+                                surfaceSoft: surfaceSoft,
+                                inkColor: inkColor,
+                                muted: muted,
+                                borderColor: borderColor,
+                              ),
+                      ),
+                    ),
                   ),
                 ],
               ),
