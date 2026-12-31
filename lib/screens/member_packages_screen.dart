@@ -1232,7 +1232,9 @@ class _MemberPackagesScreenState extends State<MemberPackagesScreen> {
     final mutedText = isActive || isDark
         ? Colors.white.withValues(alpha: 0.62)
         : AppTheme.muted;
-    final activeBadgeColor = const Color(0xFF24D978);
+    final sessionPanelColor = isActive
+        ? Colors.white.withValues(alpha: 0.06)
+        : const Color(0xFFF4F6FB);
     final progress = package.totalSession <= 0
         ? 0.0
         : (package.remainingSessions / package.totalSession)
@@ -1240,7 +1242,7 @@ class _MemberPackagesScreenState extends State<MemberPackagesScreen> {
               .toDouble();
 
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         gradient: isActive
             ? const LinearGradient(
@@ -1259,7 +1261,7 @@ class _MemberPackagesScreenState extends State<MemberPackagesScreen> {
             color: isDark
                 ? Colors.black.withValues(alpha: 0.2)
                 : Colors.black.withValues(alpha: 0.05),
-            blurRadius: 22,
+            blurRadius: 24,
             offset: const Offset(0, 12),
           ),
         ],
@@ -1349,40 +1351,54 @@ class _MemberPackagesScreenState extends State<MemberPackagesScreen> {
             ],
           ),
           const SizedBox(height: 18),
-          Row(
-            children: [
-              Expanded(
-                child: _MembershipDateItem(
-                  label: 'SISA SESI',
-                  value: package.remainingSessions.toString(),
-                  textColor: textColor,
-                  mutedText: mutedText,
-                ),
-              ),
-              Container(
-                width: 1,
-                height: 30,
-                color: textColor.withValues(alpha: 0.16),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: _MembershipDateItem(
-                  label: 'TOTAL SESI',
-                  value: package.totalSession.toString(),
-                  textColor: textColor,
-                  mutedText: mutedText,
-                ),
-              ),
-            ],
+          _MembershipDayProgressBar(
+            progress: progress,
+            statusLabel: 'Sesi tersisa',
+            remainingLabel:
+                '${package.remainingSessions} dari ${package.totalSession} sesi',
+            textColor: textColor,
+            mutedText: mutedText,
+            progressColor: AppTheme.primary,
+            trackColor: textColor.withValues(alpha: 0.12),
           ),
-          const SizedBox(height: 16),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(999),
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: 8,
-              backgroundColor: textColor.withValues(alpha: 0.1),
-              valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primary),
+          const SizedBox(height: 18),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: sessionPanelColor,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: isActive
+                    ? Colors.white.withValues(alpha: 0.04)
+                    : borderColor.withValues(alpha: 0.55),
+              ),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _MembershipDateItem(
+                    label: 'SISA SESI',
+                    value: package.remainingSessions.toString(),
+                    textColor: textColor,
+                    mutedText: mutedText,
+                  ),
+                ),
+                Container(
+                  width: 1,
+                  height: 30,
+                  color: textColor.withValues(alpha: 0.16),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: _MembershipDateItem(
+                    label: 'TOTAL SESI',
+                    value: package.totalSession.toString(),
+                    textColor: textColor,
+                    mutedText: mutedText,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
