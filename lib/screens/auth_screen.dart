@@ -1029,49 +1029,100 @@ class _AuthScreenState extends State<AuthScreen>
     List<TextInputFormatter>? inputFormatters,
     int maxLines = 1,
   }) {
-    return TextFormField(
-      controller: controller,
+    return FormField<String>(
+      initialValue: controller.text,
       validator: validator,
-      keyboardType: keyboardType,
-      inputFormatters: inputFormatters,
-      obscureText: obscureText,
-      maxLines: obscureText ? 1 : maxLines,
-      style: const TextStyle(color: AppTheme.ink),
-      decoration: InputDecoration(
-        hintText: label,
-        hintStyle: TextStyle(color: AppTheme.ink.withValues(alpha: 0.55)),
-        prefixIcon: prefixIcon ?? Icon(icon, color: AppTheme.muted),
-        prefixIconConstraints: prefixIcon != null
-            ? const BoxConstraints(minWidth: 112, minHeight: 56)
-            : null,
-        suffixIcon: trailing,
-        filled: true,
-        fillColor: const Color(0xFFF0F1F4),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 18,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: BorderSide.none,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: AppTheme.primary, width: 1.4),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: AppTheme.primary, width: 1.1),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: AppTheme.primary, width: 1.4),
-        ),
-      ),
+      builder: (fieldState) {
+        final hasError = fieldState.hasError;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              height: hasError ? 20 : 0,
+              child: hasError
+                  ? Align(
+                      alignment: Alignment.topRight,
+                      child: Text(
+                        fieldState.errorText!,
+                        textAlign: TextAlign.right,
+                        style: const TextStyle(
+                          color: Color(0xFFE53935),
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          height: 1.2,
+                        ),
+                      ),
+                    )
+                  : null,
+            ),
+            TextField(
+              controller: controller,
+              keyboardType: keyboardType,
+              inputFormatters: inputFormatters,
+              obscureText: obscureText,
+              maxLines: obscureText ? 1 : maxLines,
+              style: const TextStyle(color: AppTheme.ink),
+              onChanged: (value) {
+                fieldState.didChange(value);
+                if (fieldState.hasError) {
+                  fieldState.validate();
+                }
+              },
+              decoration: InputDecoration(
+                hintText: label,
+                hintStyle: TextStyle(
+                  color: AppTheme.ink.withValues(alpha: 0.55),
+                ),
+                prefixIcon: prefixIcon ?? Icon(icon, color: AppTheme.muted),
+                prefixIconConstraints: prefixIcon != null
+                    ? const BoxConstraints(minWidth: 112, minHeight: 56)
+                    : null,
+                suffixIcon: trailing,
+                filled: true,
+                fillColor: const Color(0xFFF0F1F4),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 18,
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide.none,
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide(
+                    color: hasError
+                        ? const Color(0xFFE53935)
+                        : Colors.transparent,
+                    width: 1.1,
+                  ),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide(
+                    color: hasError ? const Color(0xFFE53935) : AppTheme.primary,
+                    width: 1.4,
+                  ),
+                ),
+                errorBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(
+                    color: Color(0xFFE53935),
+                    width: 1.1,
+                  ),
+                ),
+                focusedErrorBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(
+                    color: Color(0xFFE53935),
+                    width: 1.4,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
