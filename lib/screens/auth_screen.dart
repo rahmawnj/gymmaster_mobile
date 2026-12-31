@@ -900,12 +900,10 @@ class _AuthScreenState extends State<AuthScreen>
                           child: ElevatedButton(
                             onPressed: _isSubmitting ? null : _handleSubmit,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor:
-                                  _isLoginMode ? Colors.black : AppTheme.primary,
+                              backgroundColor: AppTheme.primary,
                               foregroundColor: Colors.white,
                               disabledBackgroundColor:
-                                  (_isLoginMode ? Colors.black : AppTheme.primary)
-                                      .withValues(alpha: 0.65),
+                                  AppTheme.primary.withValues(alpha: 0.65),
                               disabledForegroundColor: Colors.white,
                               elevation: 0,
                               padding: const EdgeInsets.symmetric(
