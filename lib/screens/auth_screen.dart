@@ -804,7 +804,48 @@ class _AuthScreenState extends State<AuthScreen>
                             },
                           ),
                         ],
-                        const SizedBox(height: 22),
+                        if (_isLoginMode)
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: TextButton(
+                              onPressed: _isSubmitting
+                                  ? null
+                                  : () {
+                                      TopNotification.show(
+                                        context,
+                                        message:
+                                            'Fitur lupa password belum tersedia.',
+                                        type: TopNotificationType.info,
+                                      );
+                                    },
+                              style: ButtonStyle(
+                                padding: const WidgetStatePropertyAll(
+                                  EdgeInsets.symmetric(
+                                    horizontal: 2,
+                                    vertical: 4,
+                                  ),
+                                ),
+                                minimumSize: const WidgetStatePropertyAll(
+                                  Size.zero,
+                                ),
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                foregroundColor: const WidgetStatePropertyAll(
+                                  AppTheme.primary,
+                                ),
+                                overlayColor: const WidgetStatePropertyAll(
+                                  Colors.transparent,
+                                ),
+                                textStyle: const WidgetStatePropertyAll(
+                                  TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                              child: const Text('Lupa password?'),
+                            ),
+                          ),
+                        const SizedBox(height: 14),
                         SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(
